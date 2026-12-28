@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>बिहार बोर्ड स्टडी हब</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#aab9cf;--line:#263750;--accent:#70d6c5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c31);color:var(--text);font:16px system-ui,"Noto Sans Devanagari",Arial,sans-serif}
+header{padding:28px 18px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:800}h1{margin:8px 0;font-size:clamp(27px,6vw,40px)}header p{color:var(--muted);margin:0}
+main{max-width:980px;margin:auto;padding:22px 16px 60px}.classbar{display:flex;gap:10px;margin-bottom:18px}.classbar button{flex:1}
+button,input,select{font:inherit;border-radius:10px;padding:11px 12px;border:1px solid var(--line)}
+button{background:var(--accent);color:#09201d;font-weight:750;cursor:pointer;border:0}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.active{outline:2px solid var(--accent)}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.subject{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px 12px;text-align:left;color:var(--text);cursor:pointer}.subject strong{display:block;font-size:18px;margin:8px 0 3px}.subject small{color:var(--muted)}.emoji{font-size:25px}.subject.active{border-color:var(--accent);background:#172c3a}
+.section{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h2{font-size:21px;margin:0 0 12px}
+input,select{background:#0c1627;color:var(--text);min-width:0}.chapter-list{display:grid;gap:10px;margin-top:14px}.chapter{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:13px;border-radius:12px;flex-wrap:wrap}.chapter small{display:block;color:var(--muted);margin-top:3px}.empty{color:var(--muted);padding:14px 2px}.note{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.formgrid input,.formgrid select{width:100%}.wide{grid-column:1/-1}a{color:var(--accent);font-weight:650;text-decoration:none}footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px}
+@media(max-width:600px){.subjects{grid-template-columns:1fr}.subject{display:flex;align-items:center;gap:12px}.subject strong{margin:0}.subject small{display:block}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">पढ़ें • अभ्यास करें • सफल बनें</div><h1>बिहार बोर्ड स्टडी हब</h1><p>भौतिकी · रसायन विज्ञान · गणित | हिंदी माध्यम</p></header>
+<main>
+  <div class="classbar"><button id="class11" class="secondary active">कक्षा 11वीं</button><button id="class12" class="secondary">कक्षा 12वीं</button></div>
+  <div class="subjects" id="subjects"></div>
+  <section class="section">
+    <div class="topline"><h2 id="subjectTitle">भौतिकी — अध्याय</h2><input id="search" placeholder="अध्याय खोजें..." aria-label="अध्याय खोजें"></div>
+    <div class="chapter-list" id="chapterList"></div>
+  </section>
+  <section class="section">
+    <div class="topline"><h2>एडमिन अपलोड पैनल</h2><span class="logo">केवल सामग्री जोड़ने के लिए</span></div>
+    <p class="note">यह शुरुआती संस्करण PDF को इसी ब्राउज़र में सेव करता है। इसे अपलोड करने के बाद दूसरे विद्यार्थियों को PDF दिखाने के लिए ऑनलाइन स्टोरेज और सुरक्षित एडमिन लॉगिन जोड़ना जरूरी है।</p>
+    <form id="uploadForm" class="formgrid">
+      <select id="uploadClass"><option value="11">कक्षा 11वीं</option><option value="12">कक्षा 12वीं</option></select>
+      <select id="uploadSubject"><option>भौतिकी</option><option>रसायन विज्ञान</option><option>गणित</option></select>
+      <input class="wide" id="chapterName" placeholder="अध्याय का नाम लिखें" required>
+      <input class="wide" id="pdfFile" type="file" accept="application/pdf" required>
+      <button class="wide" type="submit">अध्याय और PDF जोड़ें</button>
+    </form>
+    <p id="status" class="note" role="status"></p>
+  </section>
+</main>
+<footer>बिहार बोर्ड के विद्यार्थियों के लिए · नियमित पढ़ाई करें</footer>
+<script>
+const subjects={
+"भौतिकी":"⚛️","रसायन विज्ञान":"🧪","गणित":"📐"
+};
+const chapters={
+11:{
+"भौतिकी":["भौतिक जगत","मात्रक और मापन","सरल रेखा में गति","समतल में गति","गति के नियम","कार्य, ऊर्जा और शक्ति","कणों के निकाय तथा घूर्णी गति","गुरुत्वाकर्षण","ठोसों के यांत्रिक गुण","तरलों के यांत्रिक गुण","पदार्थ के तापीय गुण","ऊष्मागतिकी","अणुगति सिद्धांत","दोलन","तरंगें"],
+"रसायन विज्ञान":["रसायन विज्ञान की कुछ मूल अवधारणाएँ","परमाणु की संरचना","तत्वों का वर्गीकरण एवं गुणों में आवर्तिता","रासायनिक आबंधन तथा आणविक संरचना","रासायनिक ऊष्मागतिकी","साम्यावस्था","ऑक्सीकरण-अपचयन अभिक्रियाएँ","कार्बनिक रसायन: कुछ मूल सिद्धांत एवं तकनीकें","हाइड्रोकार्बन"],
+"गणित":["समुच्चय","संबंध एवं फलन","त्रिकोणमितीय फलन","सम्मिश्र संख्याएँ एवं द्विघातीय समीकरण","रैखिक असमिकाएँ","क्रमचय और संचय","द्विपद प्रमेय","अनुक्रम तथा श्रेणी","सरल रेखाएँ","शंकु परिच्छेद","त्रिविमीय ज्यामिति का परिचय","सीमा एवं अवकलज","सांख्यिकी","प्रायिकता"]},
+12:{
+"भौतिकी":["वैद्युत आवेश तथा क्षेत्र","स्थिरवैद्युत विभव तथा धारिता","विद्युत धारा","गतिमान आवेश और चुंबकत्व","चुंबकत्व एवं पदार्थ","वैद्युतचुंबकीय प्रेरण","प्रत्यावर्ती धारा","वैद्युतचुंबकीय तरंगें","किरण प्रकाशिकी एवं प्रकाशिक यंत्र","तरंग प्रकाशिकी","विकिरण तथा पदार्थ की द्वैत प्रकृति","परमाणु","नाभिक","अर्धचालक इलेक्ट्रॉनिकी"],
+"रसायन विज्ञान":["विलयन","वैद्युत रसायन","रासायनिक बलगतिकी","d एवं f ब्लॉक के तत्व","उपसहसंयोजन यौगिक","हैलोऐल्केन तथा हैलोऐरीन","ऐल्कोहॉल, फीनॉल एवं ईथर","ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल","ऐमीन","जैव-अणु"],
+"गणित":["संबंध एवं फलन","प्रतिलोम त्रिकोणमितीय फलन","आव्यूह","सारणिक","सांतत्य तथा अवकलनीयता","अवकलज के अनुप्रयोग","समाकलन","समाकलनों के अनुप्रयोग","अवकल समीकरण","सदिश बीजगणित","त्रिविमीय ज्यामिति","रैखिक प्रोग्रामन","प्रायिकता"]}
+};
+let cls="11",selected="भौतिकी",records=JSON.parse(localStorage.getItem("biharBoardHub")||"[]");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("biharBoardHub",JSON.stringify(records))}
+function render(){
+ $("class11").classList.toggle("active",cls==="11");$("class12").classList.toggle("active",cls==="12");
+ $("subjects").innerHTML=Object.keys(subjects).map(s=>`<button class="subject ${s===selected?'active':''}" data-s="${s}"><span class="emoji">${subjects[s]}</span><span><strong>${s}</strong><small>कक्षा ${cls}वीं · बिहार बोर्ड</small></span></button>`).join("");
+ $("subjects").querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.s;render()});
+ $("subjectTitle").textContent=selected+" — कक्षा "+cls+"वीं के अध्याय";
+ let q=$("search").value.toLowerCase();
+ let all=[...chapters[cls][selected].map(name=>({name,base:true})),...records.filter(r=>r.cls===cls&&r.subject===selected)];
+ let found=all.filter(x=>x.name.toLowerCase().includes(q));
+ $("chapterList").innerHTML=found.length?found.map(x=>`<div class="chapter"><div><strong>${x.name}</strong><small>${x.fileName?x.fileName:(x.base?"बिहार बोर्ड पाठ्यक्रम · PDF अभी नहीं जोड़ी गई":"अपलोड की गई सामग्री")}</small></div>${x.data?`<a download="${esc(x.fileName)}" href="${x.data}">PDF खोलें / डाउनलोड करें ↗</a>`:"<small>PDF जल्द जोड़ी जाएगी</small>"}</div>`).join(""):'<div class="empty">इस नाम का अध्याय नहीं मिला।</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$("class11").onclick=()=>{cls="11";render()};$("class12").onclick=()=>{cls="12";render()};$("search").oninput=render;
+$("uploadForm").onsubmit=e=>{e.preventDefault();let f=$("pdfFile").files[0],name=$("chapterName").value.trim(),c=$("uploadClass").value,s=$("uploadSubject").value;
+ if(!f||f.type!=="application/pdf"){ $("status").textContent="कृपया PDF फाइल चुनें।";return}
+ if(f.size>4*1024*1024){$("status").textContent="इस शुरुआती संस्करण में 4 MB से छोटी PDF चुनें।";return}
+ let reader=new FileReader();reader.onload=()=>{records.push({cls:c,subject:s,name,data:reader.result,fileName:f.name});try{save();$("status").textContent="अध्याय इस ब्राउज़र में जुड़ गया है। अभी यह दूसरे विद्यार्थियों को नहीं दिखेगा।";$("uploadForm").reset();cls=c;selected=s;render()}catch(err){$("status").textContent="ब्राउज़र स्टोरेज भर गया। सार्वजनिक अपलोड के लिए ऑनलाइन स्टोरेज चाहिए।"}};reader.readAsDataURL(f)
+};
+render();
+</script>
+</body></html>
